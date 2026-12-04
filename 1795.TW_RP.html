@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>1795.TW — 美時</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-size: 12px;
+      font-family: Arial, Helvetica, "Microsoft JhengHei", -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 8px 28px 16px;
+      background-color: #faf9f6;
+      color: #1c1917;
+    }
+
+    /* Header Bar */
+    .rp-header {
+      width: 100%;
+      margin: 0 0 4px;
+      background: #ffffff;
+      border: 1px solid #e6e2dc;
+      border-top: 3px solid #FA8123;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+    }
+    .rp-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .rp-ticker {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1c1917;
+      letter-spacing: 0.3px;
+    }
+    .rp-desc {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FA8123;
+    }
+    .rp-time {
+      font-size: 11px;
+      color: #78716c;
+      background: #f5f3ef;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .rp-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .rp-pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #faf9f6;
+      border: 1px solid #d6d1c7;
+      color: #44403c;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+    .rp-pill-link:hover {
+      background: #fff5eb;
+      border-color: #FA8123;
+      color: #d9650f;
+    }
+
+    /* Signal Summary Card & Table (Technical + Chip/SBL) */
+    .rp-sig-card {
+      width: 100%;
+      margin: 0 0 4px;
+      background: #ffffff;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+      padding: 6px 10px 8px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+    }
+    .rp-sig-card.rp-sig-empty {
+      padding: 5px 10px;
+      background: #faf9f6;
+    }
+    .rp-sig-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rp-sig-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+    .rp-sig-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #78716c;
+    }
+    .rp-sig-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rp-sig-asset, .rp-sig-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .rp-sig-asset-tw { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .rp-sig-asset-us { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .rp-sig-asset-etf { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .rp-sig-asset-lev { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .rp-sig-st-buy { background: #fef2f2; color: #cc2929; border: 1px solid #fecaca; }
+    .rp-sig-st-sell { background: #f0fdf4; color: #00994d; border: 1px solid #bbf7d0; }
+    .rp-sig-st-both { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .rp-sig-st-ref { background: #f5f5f4; color: #57534e; border: 1px solid #d6d3d1; }
+    .rp-sig-st-none { background: #f5f5f4; color: #78716c; border: 1px solid #e7e5e4; font-weight: 500; }
+    .rp-sig-count {
+      font-size: 11px;
+      color: #57534e;
+      margin-left: 2px;
+    }
+    .rp-sig-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 0;
+      font-size: 12px;
+    }
+    .rp-sig-tbl th {
+      background: #f6f4f0;
+      color: #44403c;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid #e6e2dc;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .rp-sig-tbl td {
+      padding: 4px 8px;
+      border: 1px solid #ede9e3;
+      vertical-align: middle;
+    }
+    .rp-sig-tbl tr.rp-sig-row-imp td {
+      background: #fffcf7;
+      font-weight: 600;
+    }
+    .rp-sig-c-dir, .rp-sig-c-src, .rp-sig-c-lvl, .rp-sig-c-tag { white-space: nowrap; }
+    .rp-sig-c-msg { color: #1c1917; word-break: break-word; }
+    .rp-sig-dir {
+      display: inline-block;
+      min-width: 52px;
+      text-align: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rp-sig-dir-buy { background: #fee2e2; color: #b91c1c; }
+    .rp-sig-dir-sell { background: #dcfce7; color: #15803d; }
+    .rp-sig-dir-other { background: #f1f5f9; color: #475569; }
+    .rp-sig-src {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .rp-sig-src-tech { background: #f5f3ef; color: #44403c; }
+    .rp-sig-src-chip { background: #eff6ff; color: #1e40af; }
+    .rp-sig-lvl { font-size: 11px; font-weight: 600; }
+    .rp-sig-lvl-imp { color: #d97706; font-weight: 700; }
+    .rp-sig-lvl-ref { color: #78716c; }
+    .rp-sig-lvl-ctx { color: #64748b; }
+    .rp-sig-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #f5f3ef;
+      border: 1px solid #e6e2dc;
+      color: #292524;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: help;
+    }
+    .rp-sig-tag-empty { color: #a8a29e; }
+
+    /* Pyecharts Container Card */
+    .rp-chart-box {
+      width: 100%;
+      margin: 0 0 4px;
+      background: #ffffff;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+      padding: 2px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+    }
+
+    /* Sub-Tabs Bar */
+    .rp-tabs-bar {
+      width: 100%;
+      margin: 0 0 4px;
+      background: #ffffff;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+      padding: 4px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      position: sticky;
+      top: 2px;
+      z-index: 50;
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.05);
+    }
+    .rp-tab {
+      border: 1px solid transparent;
+      background: #f5f3ef;
+      color: #57534e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .rp-tab:hover {
+      background: #fff5eb;
+      border-color: #fdba8c;
+      color: #d9650f;
+    }
+    .rp-tab.active {
+      background: #FA8123;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(250, 129, 35, 0.35);
+    }
+
+    /* Section Card */
+    .rp-sec-pane {
+      width: 100%;
+      margin: 0 0 4px;
+    }
+    .rp-card {
+      background: #ffffff;
+      border: 1px solid #e6e2dc;
+      border-radius: 6px;
+      padding: 6px 8px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+      overflow-x: auto;
+    }
+    .rp-divider {
+      border: 0;
+      border-top: 1px solid #e6e2dc;
+      margin: 6px 0;
+    }
+
+    /* Modernized Tables (FBS / Pyramid / FinViz) */
+    .is-negative { color: #00994d; font-weight: 600; }
+    .is-positive { color: #cc2929; font-weight: 600; }
+    .snapshot-td2, .snapshot-td2-cp {
+      color: #1c1917;
+      text-decoration: none;
+      border: 1px solid #e6e2dc;
+      white-space: nowrap;
+    }
+    .snapshot-td2-cp { cursor: pointer; }
+    .fullview-ratings-outer, td.fullview-ratings-inner {
+      border: 1px solid #e6e2dc;
+    }
+    .t3r1 { color: #cc2929; font-weight: 700; }
+    .body-table-rating-downgrade { color: #cc2929; background: #fef2f2; }
+    .body-table-rating-upgrade { color: #00994d; background: #f0fdf4; }
+    .body-table-rating-neutral { color: #44403c; background: #faf9f6; }
+
+    table {
+      border-collapse: collapse;
+      margin: 6px auto;
+    }
+    td, th {
+      border: 1px solid #e6e2dc;
+      text-align: left;
+      padding: 6px 8px;
+    }
+    th {
+      background-color: #f6f4f0;
+      color: #1c1917;
+      font-weight: 700;
+    }
+    tr:nth-child(even) {
+      background-color: #fcfbf9;
+    }
+  </style>
+  <script>
+    function switchRpTab(btn) {
+      if (!btn) return;
+      var target = btn.getAttribute("data-target") || "all";
+      document.querySelectorAll(".rp-tab").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+
+      document.querySelectorAll(".rp-sec-pane").forEach(function(pane) {
+        if (target === "all" || pane.id === target) {
+          pane.style.display = "block";
+        } else {
+          pane.style.display = "none";
+        }
+      });
+
+      try {
+        sessionStorage.setItem("sr_active_rp_tab", target);
+      } catch (e) {}
+
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    window.addEventListener("load", function() {
+      try {
+        var saved = sessionStorage.getItem("sr_active_rp_tab");
+        if (saved && saved !== "all") {
+          var btn = document.querySelector('.rp-tab[data-target="' + saved + '"]');
+          if (btn) switchRpTab(btn);
+        }
+      } catch (e) {}
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/12.3.0/highcharts.min.js"></script>
+</head>
+<body>
+  <div class="rp-header">
+    <div class="rp-title-wrap">
+      <span class="rp-ticker">1795.TW</span>
+      <span class="rp-desc">美時</span>
+      <span class="rp-time">更新: 2026-12-05 06:40</span>
+    </div>
+    <div class="rp-links">
+      <a class="rp-pill-link" href="https://www.wantgoo.com/stock/1795/enterprise-value/price-to-earning-ratio" target="_blank">📈 PE Chart</a><a class="rp-pill-link" href="https://www.wantgoo.com/stock/1795/enterprise-value/price-book-ratio" target="_blank">📊 PB Chart</a><a class="rp-pill-link" href="https://www.wsj.com/market-data/quotes/TW/1795/financials/quarter/cash-flow" target="_blank">💵 Finance</a><a class="rp-pill-link" href="https://www.cmoney.tw/follow/channel/stock-1795?chart=d&type=Personal" target="_blank">🗣️ CMoney 股市爆料</a><a class="rp-pill-link" href="https://goodinfo.tw/tw/StockBzPerformance.asp?STOCK_ID=1795" target="_blank">📊 GoodInfo 經營績效</a><a class="rp-pill-link" href="https://www.ptt.cc/bbs/Stock/search?q=美時" target="_blank">💬 PTT Search</a>
+    </div>
+  </div>
+
+  <div class="rp-sig-card"><div class="rp-sig-head"><div class="rp-sig-title">🎯 今日訊號總覽 <span class="rp-sig-sub">（技術面 ＋ 籌碼／借券）</span></div><div class="rp-sig-badges"><span class="rp-sig-asset rp-sig-asset-tw">🇹🇼 台股個股</span><span class="rp-sig-status rp-sig-st-ref">👀 僅圖表參考</span><span class="rp-sig-count">參考 <b>2</b></span></div></div><table class="rp-sig-tbl"><thead><tr><th style="width:74px">方向</th><th style="width:124px">來源</th><th style="width:104px">層級</th><th style="width:124px">標籤</th><th>訊號內容</th></tr></thead><tbody><tr><td class="rp-sig-c-dir"><span class="rp-sig-dir rp-sig-dir-buy">BUY</span></td><td class="rp-sig-c-src"><span class="rp-sig-src rp-sig-src-tech">📈 技術面</span></td><td class="rp-sig-c-lvl"><span class="rp-sig-lvl rp-sig-lvl-ref">圖表參考</span></td><td class="rp-sig-c-tag"><span class="rp-sig-tag" title="Price Floor/Ceiling：個人目標買賣價界線（剛穿越當日推播，持續在界線外留參考）">[PRICE]</span></td><td class="rp-sig-c-msg">低於買點(255.00)</td></tr><tr><td class="rp-sig-c-dir"><span class="rp-sig-dir rp-sig-dir-sell">SELL</span></td><td class="rp-sig-c-src"><span class="rp-sig-src rp-sig-src-tech">📈 技術面</span></td><td class="rp-sig-c-lvl"><span class="rp-sig-lvl rp-sig-lvl-ref">圖表參考</span></td><td class="rp-sig-c-tag"><span class="rp-sig-tag" title="Flag Breakout：強勢旗桿（&gt;= 4 ATR 且 &gt;= 8%）後 5-20 日量縮旗面突破">[FLAG]</span></td><td class="rp-sig-c-msg">下降旗型(8日)向下跌破(續跌)</td></tr></tbody></table></div>
+
+  <div class="rp-chart-box" align="center">
+    <iframe id="stock" src="1795.TW_EC.html" frameborder="0" width="100%" height="1600px" scrolling="no"></iframe>
+  </div>
+
+  <div class="rp-tabs-bar"><button class="rp-tab active" data-target="all" onclick="switchRpTab(this)">📋 全部展開</button><button class="rp-tab" data-target="sec-quant" onclick="switchRpTab(this)">🧮 量化與主動ETF</button><button class="rp-tab" data-target="sec-fbs" onclick="switchRpTab(this)">🏦 富邦主力與法人分點</button><button class="rp-tab" data-target="sec-goodinfo" onclick="switchRpTab(this)">📊 CMoney / GoodInfo</button><button class="rp-tab" data-target="sec-stockdog" onclick="switchRpTab(this)">🐶 主力籌碼</button></div>
+  <div class="rp-sec-pane" id="sec-quant"><style>.pq-wrap{width:100%;margin:0;font-family:Arial,Helvetica,"Microsoft JhengHei",sans-serif;color:#222}.pq-sec{background:#fff;border:1px solid #e6e2dc;border-radius:6px;padding:6px 8px;margin-bottom:4px;box-shadow:0 1px 2px rgba(28,25,23,.03)}.pq-sec h2{font-size:14px;color:#1c1917;border-left:4px solid #FA8123;padding-left:6px;margin:0 0 6px}.pq-sec h3{font-size:12px;color:#44403c;margin:6px 0 4px}.pq-banner{background:#fff9f4;border-left:4px solid #FA8123;padding:5px 8px;border-radius:4px;font-size:12px;line-height:1.5;margin-bottom:6px;color:#292524}.pq-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}table.pq-tbl{width:100%;border-collapse:collapse;font-size:12px;font-family:Arial,Helvetica,"Microsoft JhengHei",sans-serif}table.pq-tbl th,table.pq-tbl td{border:1px solid #e6e2dc !important;padding:4px 6px !important;text-align:right}table.pq-tbl th{background:#f6f4f0 !important;color:#1c1917 !important;font-weight:bold}table.pq-tbl tr:nth-child(even){background:#fcfbf9}</style><div class="pq-wrap">
+
+    <div class="pq-sec">
+      <h2>🧮 量化風險、波動率體制與因子 Alpha 拆解 (1795.TW)</h2>
+      <div class="pq-banner">
+        <b>現價：</b> <b>106.50</b> ｜
+        <b>動能 (1D / 5D / 20D / 60D / 1Y / 12-1M)：</b> <span style="color:#00994d;font-weight:bold">-4.48%</span> / <span style="color:#cc2929;font-weight:bold">+3.40%</span> / <span style="color:#00994d;font-weight:bold">-35.84%</span> / <span style="color:#00994d;font-weight:bold">-41.48%</span> / <span style="color:#00994d;font-weight:bold">-61.57%</span> / <span style="color:#00994d;font-weight:bold">-39.37%</span> ｜
+        <b>200D Volume Profile：</b> POC <b>188.47</b> (VAH <b>234.42</b> / VAL <b>165.50</b>)<br>
+        <b>尾部風險與風險調整指標 (1Y)：</b> 1Y歷史年化波動率 <b>46.82%</b> vs GARCH 1D條件年化波動預測 <b>71.85%</b> ｜
+        Sortino <b>-1.57</b> ｜ Calmar <b>-0.79</b> ｜
+        最大回撤 (MDD) <span style="color:#00994d;font-weight:bold">-72.00%</span> ｜
+        95% VaR / CVaR: <span style="color:#00994d;font-weight:bold">-5.26% / -7.80%</span><br>
+        <b>↳ GARCH 波動體制與明日振幅推估：</b> <b style="color:#cc2929">【波動擴張 / 高波動叢聚 (1.53x 歷史均態, +25.03%p)】</b>近期日內或隔日跳空衝擊使短期條件波動顯著高於 1Y 歷史常態，處於高波動發散期，突破訊號失真與洗盤掃停損機率升高；<b>建議放寬停損 ATR 倍數並調降部位規模</b>。 ｜ <b>隱含振幅推估：</b>明日 (1D) ±1σ (68%機率) 預期波動 <b>±4.53%</b>（約 <b>101.68 ~ 111.32</b>）、±1.96σ (95%極端值) 為 <b>±8.87%</b>；未來一週 (5D) ±1σ 預期波動 <b>±10.12%</b> ｜ <b>20%波動目標部位上限：</b>約 <b>28%</b> 倉位 <span style="color:#666;font-size:11px">（註：GARCH 1D 預測值係以 EWMA λ=0.94 捕捉近期波動叢聚效應，將「下一交易日條件波動率」折算為年化百分比以便與 1Y 年化波動率直接對比；除以 √252 即為明日單日標準差 σ）</span><br>
+        <b>Lo-MacKinlay 序列相關檢定 VR(5/10/20)：</b> 5D: <b style="color:#cc2929">1.353</b> (z*=+2.22, 正自相關/趨勢·★95%顯著) ／ 10D: <b style="color:#cc2929">1.525</b> (z*=+2.32, 正自相關/趨勢·★95%顯著) ／ 20D: <b style="color:#d9650f">1.567</b> (z*=+1.89, 正自相關/趨勢·☆90%邊際顯著)<br>
+        <b>↳ 序列體制判讀與交易意涵：</b> <b style="color:#cc2929">【趨勢延續體制 (Momentum / Trending)】</b>多日累積報酬變異數顯著大於單日變異數之線性倍數（VR &gt; 1 且 |z*| &gt; 1.96），代表價格具統計顯著之<b>正序列自相關</b>，強者恆強或跌勢延續性高，<b>順勢突破、動量追蹤與移動停利策略</b>較具期望值優勢。 <span style="color:#666;font-size:11px">（原理說明：VR(q) = Var(q日對數報酬) / [q × Var(1日對數報酬)]；VR=1 為隨機漫步、VR&gt;1 為趨勢動量延續、VR&lt;1 為均值回歸反轉；z* 為異質變異數穩健檢定統計量，|z*|&gt;1.96 表達 95% 統計顯著）</span>
+      </div>
+      <table class="pq-tbl" style="margin-top:8px"><thead><tr><th style="text-align:left">Benchmark</th><th>20D (Stock / Bench)</th><th>20D Rel Excess</th><th>60D Rel Excess</th><th>1Y Rel Excess</th><th>1Y Beta (β)</th><th>R²</th><th>1Y Residual Alpha (α)</th></tr></thead><tbody><tr><td style="text-align:left"><b>^TWII</b></td><td><span style="color:#00994d;font-weight:bold">-35.84%</span> / <span style="color:#cc2929;font-weight:bold">+3.18%</span></td><td><span style="color:#00994d;font-weight:bold">-39.02%</span></td><td><span style="color:#00994d;font-weight:bold">-29.48%</span></td><td><span style="color:#00994d;font-weight:bold">-115.34%</span></td><td><b>0.56</b></td><td>0.15</td><td><span style="color:#00994d;font-weight:bold">-92.02%</span></td></tr><tr><td style="text-align:left"><b>0050.TW</b></td><td><span style="color:#00994d;font-weight:bold">-33.63%</span> / <span style="color:#cc2929;font-weight:bold">+2.11%</span></td><td><span style="color:#00994d;font-weight:bold">-35.74%</span></td><td><span style="color:#00994d;font-weight:bold">-31.98%</span></td><td><span style="color:#00994d;font-weight:bold">-123.65%</span></td><td><b>0.47</b></td><td>0.12</td><td><span style="color:#00994d;font-weight:bold">-90.88%</span></td></tr><tr><td style="text-align:left"><b>SOXX</b></td><td><span style="color:#00994d;font-weight:bold">-36.61%</span> / <span style="color:#cc2929;font-weight:bold">+4.32%</span></td><td><span style="color:#00994d;font-weight:bold">-40.93%</span></td><td><span style="color:#00994d;font-weight:bold">-24.44%</span></td><td><span style="color:#00994d;font-weight:bold">-101.63%</span></td><td><b>0.09</b></td><td>0.01</td><td><span style="color:#00994d;font-weight:bold">-66.99%</span></td></tr></tbody></table>
+    </div>
+    
+
+    <div class="pq-sec">
+      <h2>🔥 台股橫斷面估值分位數、主動式 ETF 持股異動與外資/本土券商報告</h2>
+      <div class="pq-banner"><b>外資持股比例：</b> <b>50.31%</b> (全市場 PR <b>96.6%</b> ｜ 持股 135,878 張) ｜ <b>投信持股比例：</b> <b>0.00%</b> (全市場 PR <b>70.1%</b> ｜ 持股 3 張) ｜ <b>上市大盤融資維持率：</b> <b>169.67%</b> ｜ <b>券商目標價共識 (8篇)：</b> 均價 <b>205.38</b> / 中位數 <b>213.50</b> (區間 125.00 ~ 275.00, 潛在空間 <span style="color:#cc2929;font-weight:bold">+92.85%</span>) ｜ <br><b>主動式 ETF 近30日資金流向 (2026-11-05 ~ 2026-12-04 (近30日)):</b> 全市場 27 檔中有 <b>0</b> 檔持有本股 (買超 <b>0</b> 檔 / 賣超 <b>0</b> 檔) ｜ 淨買賣超: <span style="color:#333;font-weight:bold">+0.0張</span> / —</div>
+      <div class="pq-grid-2">
+        <div>
+          <h3>主動式 ETF 最新持股與近30日買賣超彙總 (etfinfo.tw API)</h3>
+          <table class="pq-tbl"><thead><tr><th style="text-align:left">主動式 ETF</th><th>目前權重%</th><th>持有張數</th><th>30D淨增減</th><th>30D淨金額</th><th>最新動作 (日期)</th></tr></thead>
+          <tbody><tr><td colspan="6" style="text-align:center;color:#888">目前未列入主動式 ETF 成分股</td></tr></tbody></table>
+          
+        </div>
+        <div>
+          <h3>最新外資與本土券商研究報告與目標價彙整 (MoneyDJ B2B)</h3>
+          <table class="pq-tbl"><thead><tr><th>日期</th><th>券商機構</th><th>最新評等</th><th>目標價</th><th style="text-align:left">前次評等 / 備註</th></tr></thead>
+          <tbody><tr><td>2026/11/24</td><td><b>統一投顧</b></td><td><b>買進</b></td><td style="color:#d9650f;font-weight:bold">125</td><td style="text-align:left">前次評等：買進</td></tr><tr><td>2026/11/16</td><td><b>富邦投顧</b></td><td><b>中立</b></td><td style="color:#d9650f;font-weight:bold">145</td><td style="text-align:left">前次評等：中立</td></tr><tr><td>2026/08/18</td><td><b>統一投顧</b></td><td><b>買進</b></td><td style="color:#d9650f;font-weight:bold">232</td><td style="text-align:left">前次評等：買進</td></tr><tr><td>2026/08/17</td><td><b>富邦投顧</b></td><td><b>中立</b></td><td style="color:#d9650f;font-weight:bold">202</td><td style="text-align:left">前次評等：中立</td></tr><tr><td>2026/07/28</td><td><b>統一投顧</b></td><td><b>買進</b></td><td style="color:#d9650f;font-weight:bold">242</td><td style="text-align:left">前次評等：中立</td></tr><tr><td>2026/05/18</td><td><b>國票證券</b></td><td><b>區間操作</b></td><td style="color:#d9650f;font-weight:bold">225</td><td style="text-align:left">前次評等：區間操作</td></tr><tr><td>2026/05/18</td><td><b>富邦投顧</b></td><td><b>中立</b></td><td style="color:#d9650f;font-weight:bold">197</td><td style="text-align:left">前次評等：買進</td></tr><tr><td>2026/03/19</td><td><b>國票證券</b></td><td><b>區間操作</b></td><td style="color:#d9650f;font-weight:bold">275</td><td style="text-align:left">前次評等：買進</td></tr></tbody></table>
+          <h3>全市場橫斷面估值與獲利百分位排名 (MoneyDJ B2B)</h3><table class="pq-tbl"><thead><tr><th style="text-align:left">指標</th><th>本檔數值</th><th>全市場百分位</th><th>全市場中位數</th><th>樣本數</th><th style="text-align:left">判讀 (基準日)</th></tr></thead><tbody><tr><td style="text-align:left"><b>股價淨值比PB</b></td><td><b>1.14</b></td><td><b>PR 32.8%</b></td><td>1.55</td><td>1994</td><td style="text-align:left">低者便宜 (2026/12/04)</td></tr><tr><td style="text-align:left"><b>本益比PE</b></td><td><b>12.77</b></td><td><b>PR 36.2%</b></td><td>15.84</td><td>1548</td><td style="text-align:left">低者便宜 (2026/12/04)</td></tr><tr><td style="text-align:left"><b>每股盈餘EPS</b></td><td><b>-0.41</b></td><td><b>PR 9.7%</b></td><td>0.55</td><td>1998</td><td style="text-align:left">高者佳 (2026/09/01)</td></tr><tr><td style="text-align:left"><b>毛利率%</b></td><td><b>47.45</b></td><td><b>PR 85.0%</b></td><td>25.75</td><td>1974</td><td style="text-align:left">高者佳 (2026/09/01)</td></tr><tr><td style="text-align:left"><b>ROA%</b></td><td><b>0.83</b></td><td><b>PR 42.5%</b></td><td>1.15</td><td>2013</td><td style="text-align:left">高者佳 (2026/09/01)</td></tr><tr><td style="text-align:left"><b>ROE%</b></td><td><b>-0.44</b></td><td><b>PR 20.7%</b></td><td>2.06</td><td>2012</td><td style="text-align:left">高者佳 (2026/09/01)</td></tr><tr><td style="text-align:left"><b>現金殖利率%</b></td><td><b>2.53</b></td><td><b>PR 31.7%</b></td><td>3.89</td><td>1479</td><td style="text-align:left">高者佳 (2026/12/04)</td></tr></tbody></table>
+          <h3>台股月營收動能 (最新單月 YoY: <span style="color:#00994d;font-weight:bold">-22.46%</span> ｜ 前3月平均 YoY: <span style="color:#cc2929;font-weight:bold">+71.20%</span> ｜ 動能加速度: <span style="color:#00994d;font-weight:bold">-93.66pp</span>)</h3><table class="pq-tbl"><thead><tr><th>年月</th><th>單月營收(仟元)</th><th>MoM%</th><th>YoY%</th><th>累計營收(仟元)</th><th>累計YoY%</th></tr></thead><tbody><tr><td>115/10</td><td>2,134,530</td><td>-22.84%</td><td><b>-22.46%</b></td><td>26,952,949</td><td>58.54%</td></tr><tr><td>115/09</td><td>2,766,433</td><td>31.28%</td><td><b>127.97%</b></td><td>24,818,419</td><td>74.19%</td></tr><tr><td>115/08</td><td>2,107,202</td><td>-15.43%</td><td><b>81.68%</b></td><td>22,051,986</td><td>69.19%</td></tr><tr><td>115/07</td><td>2,491,699</td><td>-26.69%</td><td><b>3.94%</b></td><td>19,944,784</td><td>67.97%</td></tr><tr><td>115/06</td><td>3,398,684</td><td>46.23%</td><td><b>225.46%</b></td><td>17,453,085</td><td>84.17%</td></tr><tr><td>115/05</td><td>2,324,237</td><td>-24.68%</td><td><b>105.79%</b></td><td>14,054,401</td><td>66.67%</td></tr><tr><td>115/04</td><td>3,085,755</td><td>-29.13%</td><td><b>19.91%</b></td><td>11,730,164</td><td>60.62%</td></tr><tr><td>115/03</td><td>4,354,277</td><td>94.55%</td><td><b>173.56%</b></td><td>8,644,409</td><td>82.77%</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    
+</div></div>
+<div class="rp-sec-pane" id="sec-fbs"><div class="rp-card">  <div align="center">
+    <div class="midcontent_infomation02">
+				<table width="670" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td align="left" valign="top">
+							<div>
+								<table width="400" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td align="left" valign="top">
+											<table width="400" border="0" cellspacing="0" cellpadding="0">
+												<tr>
+													<td align="left" valign="top"><span>美時(1795)</span>個股基本資料      最近交易日:12/04   市值單位:百萬</td>
+													
+												</tr>
+											</table>
+										</td>
+									</tr>
+									<tr>
+										<td align="center" valign="top">
+											<div>
+												<table width="350" border="1" cellpadding="0" cellspacing="0">
+													<tr>
+														<td align="center">開盤價</td>
+														<td align="center">最高價</td>
+														<td align="center">最低價</td>
+														<td align="center">收盤價</td>
+														<td align="center">漲跌</td>
+													</tr>
+													<tr>
+														<td height="40" align="center"><span>110.00</span></td>
+														<td height="40" align="center"><span>111.00</span></td>
+														<td height="40" align="center"><span>105.50</span></td>
+														<td height="40" align="center"><span>106.50</span></td>
+														<td height="40" align="center"><span>-5.00
+</span></td>
+													</tr>
+													<tr>
+														<td align="center">本益比</td>
+														<td align="center">成交量</td>
+														<td align="center">同業平均<br/>本益比</td>
+														<td align="center">盤後量</td>
+														<td align="center">總市值</td>
+													</tr>
+													<tr>
+														<td height="40" align="center"><span>12.77</span></td>
+														<td height="40" align="center"><span>1,225</span></td>
+														<td height="40" align="center"><span>43.44</span></td>
+														<td height="40" align="center"><span>38</span></td>
+														<td height="40" align="center"><span>28,759</span></td>
+													</tr>
+												</table>
+											</div>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+						<td width="10" align="left" valign="top"/>
+						<td align="left" valign="top">
+							<div>
+								<table width="250" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td align="left" valign="top">
+											<table width="250" border="0" cellspacing="0" cellpadding="0">
+												<tr>
+													<td align="left" valign="top"><span><span>美時</span>分時走勢圖</span></td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+									<tr>
+										<td align="left" valign="top">
+											<div>
+												<table width="250" border="0" cellspacing="0" cellpadding="0">
+													<tr>
+														<td align="center" valign="middle"><img src="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zc0/zc08/ZC08GIF_1795_520_300.djgif"/></td>
+													</tr>
+												</table>
+											</div>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+			
+			
+
+  </div>  <div align="center">
+    <table width="610" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td align="center" valign="bottom">
+						<div>
+							<table width="600" border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="203" height="20" align="left">投資報酬率</td>
+									<td width="203" height="20" align="left">財務比例(115.3Q)</td>
+									<td width="194" align="left">投資風險</td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td align="center" valign="top">
+						<table width="600" border="0" cellpadding="0" cellspacing="0">
+							<tr>
+								<td height="20" align="left"><span>•今年以來</span></td>
+								<td align="right"><p>-61.36%</p></td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•每股淨值(元)</span></td>
+								<td align="right">93.30</td>
+								<td width="10" height="20" align="center"> </td>
+								<td align="left"><span>•貝他值</span></td>
+								<td align="right">0.56</td>
+							</tr>
+							<tr>
+								<td height="20" align="left"><span>•最近一週</span></td>
+								<td height="20" align="right">3.40%</td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•每人營收(仟元)</span></td>
+								<td height="20" align="right">4,592</td>
+								<td width="10" height="20" align="center"> </td>
+								<td align="left"><span>•標準差</span></td>
+								<td align="right">2.96%</td>
+							</tr>
+							<tr>
+								<td height="20" align="left"><span>•最近一個月</span></td>
+								<td height="20" align="right"><p>-33.02%</p></td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•每股營收(元)</span></td>
+								<td height="20" align="right">27.6</td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"> </td>
+								<td height="20" align="right"> </td>
+							</tr>
+							<tr>
+								<td height="20" align="left"><span>•最近二個月</span></td>
+								<td height="20" align="right"><p>-39.49%</p></td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•負債比例</span></td>
+								<td height="20" align="right">78%</td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"> </td>
+								<td height="20" align="right"> </td>
+							</tr>
+							<tr>
+								<td height="20" align="left"><span>•最近三個月</span></td>
+								<td height="20" align="right"><p>-41.48%</p></td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•股價淨值比</span></td>
+								<td height="20" align="right">1.14</td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"> </td>
+								<td height="20" align="right"> </td>
+							</tr>
+							<tr>
+								<td height="20" align="left"> </td>
+								<td height="20" align="right"> </td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"><span>•營收市值比</span></td>
+								<td height="20" align="right">N/A</td>
+								<td width="10" height="20" align="center"> </td>
+								<td height="20" align="left"> </td>
+								<td height="20" align="right"> </td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>			
+			
+			
+
+  </div>  <div align="center">
+    <table id="oMainTable" class="t01" width="612" border="0" cellspacing="1" cellpadding="1">
+    <tr><td colspan="10">美時(1795)
+    <a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco_1795.djhtm" target="_blank">券商分點-進出明細</a>
+    <div>單位：張　最後更新日：2026/12/04</div></td></tr>
+    <tr>
+    <td colspan="5">買超</td>
+    <td colspan="5">賣超</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">買超券商</td>
+    <td>買進</td>
+    <td>賣出</td>
+    <td>買超</td>
+    <td>佔成交比重</td>
+    <td nowrap="nowrap">賣超券商</td>
+    <td>買進</td>
+    <td>賣出</td>
+    <td>賣超</td>
+    <td>佔成交比重</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9183&amp;BHID=9100" target="_blank">群益金鼎-高雄</a></td>
+    <td>28</td>
+    <td>0</td>
+    <td>28</td>
+    <td>2.3%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1650&amp;BHID=1650" target="_blank">新加坡商瑞銀</a></td>
+    <td>18</td>
+    <td>164</td>
+    <td>146</td>
+    <td>11.97%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0038003800340045&amp;BHID=8840" target="_blank">玉山-城中</a></td>
+    <td>27</td>
+    <td>5</td>
+    <td>22</td>
+    <td>1.8%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1470&amp;BHID=1470" target="_blank">台灣摩根士丹利</a></td>
+    <td>65</td>
+    <td>145</td>
+    <td>80</td>
+    <td>6.56%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003900380034004b&amp;BHID=9800" target="_blank">元大-館前</a></td>
+    <td>21</td>
+    <td>0</td>
+    <td>21</td>
+    <td>1.72%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9268&amp;BHID=9200" target="_blank">凱基-台北</a></td>
+    <td>62</td>
+    <td>136</td>
+    <td>74</td>
+    <td>6.07%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039003600320044&amp;BHID=9600" target="_blank">富邦-新莊</a></td>
+    <td>21</td>
+    <td>0</td>
+    <td>21</td>
+    <td>1.72%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1480&amp;BHID=1480" target="_blank">美商高盛</a></td>
+    <td>53</td>
+    <td>118</td>
+    <td>65</td>
+    <td>5.33%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9692&amp;BHID=9600" target="_blank">富邦-嘉義</a></td>
+    <td>19</td>
+    <td>1</td>
+    <td>18</td>
+    <td>1.48%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039003100330055&amp;BHID=9100" target="_blank">群益金鼎-崇德</a></td>
+    <td>5</td>
+    <td>19</td>
+    <td>14</td>
+    <td>1.15%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=8888&amp;BHID=8880" target="_blank">國泰-敦南</a></td>
+    <td>22</td>
+    <td>8</td>
+    <td>14</td>
+    <td>1.15%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9837&amp;BHID=9800" target="_blank">元大-北港</a></td>
+    <td>0</td>
+    <td>14</td>
+    <td>14</td>
+    <td>1.15%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039003100380063&amp;BHID=9100" target="_blank">群益金鼎-鳳山</a></td>
+    <td>12</td>
+    <td>0</td>
+    <td>12</td>
+    <td>0.98%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=5323&amp;BHID=5320" target="_blank">高橋-內壢</a></td>
+    <td>0</td>
+    <td>12</td>
+    <td>12</td>
+    <td>0.98%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9834&amp;BHID=9800" target="_blank">元大-中壢</a></td>
+    <td>13</td>
+    <td>1</td>
+    <td>12</td>
+    <td>0.98%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003700370039005a&amp;BHID=7790" target="_blank">國票-安和</a></td>
+    <td>0</td>
+    <td>12</td>
+    <td>12</td>
+    <td>0.98%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003900360035004b&amp;BHID=9600" target="_blank">富邦-台中</a></td>
+    <td>11</td>
+    <td>0</td>
+    <td>11</td>
+    <td>0.9%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003800340035004a&amp;BHID=8450" target="_blank">康和-高雄</a></td>
+    <td>0</td>
+    <td>10</td>
+    <td>10</td>
+    <td>0.82%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039003200300041&amp;BHID=9200" target="_blank">凱基-板橋</a></td>
+    <td>11</td>
+    <td>0</td>
+    <td>11</td>
+    <td>0.9%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1590&amp;BHID=1590" target="_blank">花旗環球</a></td>
+    <td>2</td>
+    <td>12</td>
+    <td>10</td>
+    <td>0.82%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003900420032006d&amp;BHID=9B00" target="_blank">台新-成功</a></td>
+    <td>11</td>
+    <td>0</td>
+    <td>11</td>
+    <td>0.9%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=6912&amp;BHID=6910" target="_blank">德信-中正</a></td>
+    <td>0</td>
+    <td>10</td>
+    <td>10</td>
+    <td>0.82%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=9208&amp;BHID=9200" target="_blank">凱基-桃園</a></td>
+    <td>10</td>
+    <td>0</td>
+    <td>10</td>
+    <td>0.82%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1025&amp;BHID=1020" target="_blank">合庫-基隆</a></td>
+    <td>2</td>
+    <td>11</td>
+    <td>9</td>
+    <td>0.74%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039004200320055&amp;BHID=9B00" target="_blank">台新-宜蘭</a></td>
+    <td>10</td>
+    <td>0</td>
+    <td>10</td>
+    <td>0.82%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0037003700390072&amp;BHID=7790" target="_blank">國票-桃園</a></td>
+    <td>0</td>
+    <td>9</td>
+    <td>9</td>
+    <td>0.74%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=0039003100380041&amp;BHID=9100" target="_blank">群益金鼎-中壢</a></td>
+    <td>10</td>
+    <td>0</td>
+    <td>10</td>
+    <td>0.82%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=5384&amp;BHID=5380" target="_blank">第一金-台南</a></td>
+    <td>0</td>
+    <td>8</td>
+    <td>8</td>
+    <td>0.66%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=003900410039004a&amp;BHID=9A00" target="_blank">永豐金-板新</a></td>
+    <td>10</td>
+    <td>1</td>
+    <td>9</td>
+    <td>0.74%</td>
+    <td nowrap="nowrap"><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=1795&amp;b=1261&amp;BHID=1260" target="_blank">宏遠-民生</a></td>
+    <td>0</td>
+    <td>7</td>
+    <td>7</td>
+    <td>0.57%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">合計買超張數</td>
+    <td colspan="4">220</td>
+    <td nowrap="nowrap">合計賣超張數</td>
+    <td colspan="4">480</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">平均買超成本</td>
+    <td colspan="4">107.66</td>
+    <td nowrap="nowrap">平均賣超成本</td>
+    <td colspan="4">107.70</td>
+    </tr>
+    <tr>
+    <td colspan="10">
+    【註1】合計買超或賣超，為上述家數合計。<br/>
+    【註2】平均買超或賣超成本，為上述家數合計買賣超金額/上述家數合計買賣超張數。
+    </td>
+    </tr>
+    </table>
+  </div>
+  <br>
+  <div align="center">
+    <table class="t01" border="0" cellspacing="1" cellpadding="1">
+    <tr><td colspan="11">美時(1795)<a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcl/zcl.djhtm?a=1795&b=3" target="_blank">法人持股明細</a></td></tr>
+    <tr align="center">
+    <td nowrap="nowrap"> </td>
+    <td colspan="4" nowrap="nowrap">買賣超</td>
+    <td colspan="4" nowrap="nowrap">估計持股</td>
+    <td colspan="2" nowrap="nowrap">持股比重</td>
+    </tr>
+    <tr align="center">
+    <td nowrap="nowrap">日期</td>
+    <td nowrap="nowrap">外資</td>
+    <td nowrap="nowrap">投信</td>
+    <td nowrap="nowrap">自營商</td>
+    <td nowrap="nowrap">單日合計</td>
+    <td nowrap="nowrap">外資</td>
+    <td nowrap="nowrap">投信</td>
+    <td nowrap="nowrap">自營商</td>
+    <td nowrap="nowrap">單日合計</td>
+    <td nowrap="nowrap">外資</td>
+    <td nowrap="nowrap">三大法人</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/12/04</td>
+    <td nowrap="nowrap">-362</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-14</td>
+    <td nowrap="nowrap">-376</td>
+    <td nowrap="nowrap">135,878</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,600</td>
+    <td nowrap="nowrap">137,481</td>
+    <td nowrap="nowrap">50.31%</td>
+    <td nowrap="nowrap">50.90%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/12/03</td>
+    <td nowrap="nowrap">-59</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">4</td>
+    <td nowrap="nowrap">-55</td>
+    <td nowrap="nowrap">136,249</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,614</td>
+    <td nowrap="nowrap">137,866</td>
+    <td nowrap="nowrap">50.45%</td>
+    <td nowrap="nowrap">51.05%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/12/02</td>
+    <td nowrap="nowrap">-286</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-13</td>
+    <td nowrap="nowrap">-299</td>
+    <td nowrap="nowrap">136,301</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,611</td>
+    <td nowrap="nowrap">137,915</td>
+    <td nowrap="nowrap">50.47%</td>
+    <td nowrap="nowrap">51.07%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/12/01</td>
+    <td nowrap="nowrap">-367</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">27</td>
+    <td nowrap="nowrap">-340</td>
+    <td nowrap="nowrap">136,602</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,624</td>
+    <td nowrap="nowrap">138,229</td>
+    <td nowrap="nowrap">50.58%</td>
+    <td nowrap="nowrap">51.18%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/30</td>
+    <td nowrap="nowrap">123</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">32</td>
+    <td nowrap="nowrap">155</td>
+    <td nowrap="nowrap">136,941</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,597</td>
+    <td nowrap="nowrap">138,541</td>
+    <td nowrap="nowrap">50.71%</td>
+    <td nowrap="nowrap">51.30%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/27</td>
+    <td nowrap="nowrap">-330</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">8</td>
+    <td nowrap="nowrap">-322</td>
+    <td nowrap="nowrap">136,810</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,565</td>
+    <td nowrap="nowrap">138,378</td>
+    <td nowrap="nowrap">50.66%</td>
+    <td nowrap="nowrap">51.24%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/26</td>
+    <td nowrap="nowrap">-215</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">4</td>
+    <td nowrap="nowrap">-211</td>
+    <td nowrap="nowrap">137,127</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,557</td>
+    <td nowrap="nowrap">138,687</td>
+    <td nowrap="nowrap">50.78%</td>
+    <td nowrap="nowrap">51.36%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/25</td>
+    <td nowrap="nowrap">26</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-5</td>
+    <td nowrap="nowrap">21</td>
+    <td nowrap="nowrap">137,308</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,553</td>
+    <td nowrap="nowrap">138,864</td>
+    <td nowrap="nowrap">50.84%</td>
+    <td nowrap="nowrap">51.42%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/24</td>
+    <td nowrap="nowrap">-572</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">64</td>
+    <td nowrap="nowrap">-508</td>
+    <td nowrap="nowrap">137,177</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,558</td>
+    <td nowrap="nowrap">138,738</td>
+    <td nowrap="nowrap">50.79%</td>
+    <td nowrap="nowrap">51.37%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/23</td>
+    <td nowrap="nowrap">-261</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">-37</td>
+    <td nowrap="nowrap">-297</td>
+    <td nowrap="nowrap">138,305</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">1,494</td>
+    <td nowrap="nowrap">139,802</td>
+    <td nowrap="nowrap">51.21%</td>
+    <td nowrap="nowrap">51.76%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/20</td>
+    <td nowrap="nowrap">1,142</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">-3</td>
+    <td nowrap="nowrap">1,140</td>
+    <td nowrap="nowrap">138,605</td>
+    <td nowrap="nowrap">2</td>
+    <td nowrap="nowrap">1,531</td>
+    <td nowrap="nowrap">140,138</td>
+    <td nowrap="nowrap">51.32%</td>
+    <td nowrap="nowrap">51.89%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/19</td>
+    <td nowrap="nowrap">680</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-29</td>
+    <td nowrap="nowrap">651</td>
+    <td nowrap="nowrap">137,481</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,534</td>
+    <td nowrap="nowrap">139,016</td>
+    <td nowrap="nowrap">50.91%</td>
+    <td nowrap="nowrap">51.48%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/18</td>
+    <td nowrap="nowrap">-156</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-30</td>
+    <td nowrap="nowrap">-186</td>
+    <td nowrap="nowrap">136,850</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,563</td>
+    <td nowrap="nowrap">138,414</td>
+    <td nowrap="nowrap">50.67%</td>
+    <td nowrap="nowrap">51.25%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/17</td>
+    <td nowrap="nowrap">69</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">24</td>
+    <td nowrap="nowrap">93</td>
+    <td nowrap="nowrap">136,990</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,593</td>
+    <td nowrap="nowrap">138,584</td>
+    <td nowrap="nowrap">50.73%</td>
+    <td nowrap="nowrap">51.32%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/16</td>
+    <td nowrap="nowrap">604</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-16</td>
+    <td nowrap="nowrap">588</td>
+    <td nowrap="nowrap">136,941</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,569</td>
+    <td nowrap="nowrap">138,511</td>
+    <td nowrap="nowrap">50.71%</td>
+    <td nowrap="nowrap">51.29%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/13</td>
+    <td nowrap="nowrap">-42</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">-37</td>
+    <td nowrap="nowrap">-79</td>
+    <td nowrap="nowrap">136,400</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,585</td>
+    <td nowrap="nowrap">137,986</td>
+    <td nowrap="nowrap">50.51%</td>
+    <td nowrap="nowrap">51.10%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/12</td>
+    <td nowrap="nowrap">193</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">193</td>
+    <td nowrap="nowrap">136,444</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,622</td>
+    <td nowrap="nowrap">138,067</td>
+    <td nowrap="nowrap">50.52%</td>
+    <td nowrap="nowrap">51.12%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/11</td>
+    <td nowrap="nowrap">-742</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">8</td>
+    <td nowrap="nowrap">-734</td>
+    <td nowrap="nowrap">136,198</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,622</td>
+    <td nowrap="nowrap">137,821</td>
+    <td nowrap="nowrap">50.43%</td>
+    <td nowrap="nowrap">51.03%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/10</td>
+    <td nowrap="nowrap">21</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">6</td>
+    <td nowrap="nowrap">27</td>
+    <td nowrap="nowrap">136,954</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,614</td>
+    <td nowrap="nowrap">138,569</td>
+    <td nowrap="nowrap">50.71%</td>
+    <td nowrap="nowrap">51.31%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">115/11/09</td>
+    <td nowrap="nowrap">-7</td>
+    <td nowrap="nowrap">0</td>
+    <td nowrap="nowrap">3</td>
+    <td nowrap="nowrap">-4</td>
+    <td nowrap="nowrap">137,011</td>
+    <td nowrap="nowrap">1</td>
+    <td nowrap="nowrap">1,608</td>
+    <td nowrap="nowrap">138,620</td>
+    <td nowrap="nowrap">50.73%</td>
+    <td nowrap="nowrap">51.33%</td>
+    </tr>
+    <tr>
+    <td nowrap="nowrap">合計買賣超</td>
+    <td nowrap="nowrap">-541</td>
+    <td nowrap="nowrap">2</td>
+    <td nowrap="nowrap">-4</td>
+    <td nowrap="nowrap">-543</td>
+    <td nowrap="nowrap" colspan="6"> </td>
+    </tr>
+    </table>
+  <br>
+</div>
+  <br>
+  <div align="center">
+    <table class="t01" border="0" width="50%" cellspacing="1" cellpadding="1">
+    <tr><td colspan="2">美時(1795)<a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcv_1795_E_1.djhtm" target="_blank">動態報導</a></td></tr>
+    <tr><td nowrap="nowrap">日期</td><td>標題</td>
+    </tr><tr><td>115/12/01</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_0E862A4C-2247-4A99-BF50-E2D41DFF2B50.djhtm" target="_blank">國票證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/12/01</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_D0DB7ED8-D68B-4F22-B0A1-7EBDC1272D39.djhtm" target="_blank">富邦證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/30</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_54821104-262B-4A1F-9129-C12F37A91D6F.djhtm" target="_blank">美時 公告本公司法人董事代表人異動</a></td></tr>
+    <tr><td>115/11/30</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_C3E2315F-ECCF-4A19-B929-AAC88FA226D6.djhtm" target="_blank">凱基證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/27</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_E31EA69A-F282-4DC9-8CE0-F4665698537F.djhtm" target="_blank">台新證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/27</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_858CB750-834C-4298-829F-D195DB834145.djhtm" target="_blank">群益金鼎證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/27</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_E0CA279C-C2B2-4A34-8E55-30DE94828511.djhtm" target="_blank">元大證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/27</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_F9C0FD5E-06D8-40E6-A46D-3DE48B95FBD2.djhtm" target="_blank">美時 搶口服減重藥商機(經濟日報，無內文)</a></td></tr>
+    <tr><td>115/11/25</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_A031F9D0-2F1E-4D4A-AB98-08498E83E416.djhtm" target="_blank">統一證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/25</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_660EED76-5F53-4A30-B8CB-1E1CD8874205.djhtm" target="_blank">上市認購(售)權證11/25履約價重設彙總表</a></td></tr>
+    <tr><td>115/11/24</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_4C40F4D9-9893-40CB-98B0-6626B3356126.djhtm" target="_blank">上市認購(售)權證11/25彙總表</a></td></tr>
+    <tr><td>115/11/23</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_2F8E2FE3-53D3-43B8-A7A1-E3C692BFEB83.djhtm" target="_blank">證交所、櫃買中心11/20公告注意有價證券名單</a></td></tr>
+    <tr><td>115/11/21</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_E4E57782-4068-4F2C-BEBC-EEAD84C0091D.djhtm" target="_blank">美時自結10月虧損3.99億元，每股稅後 -1.51元</a></td></tr>
+    <tr><td>115/11/20</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_E18767E8-5E44-413B-A12F-BAA86BB23F02.djhtm" target="_blank">美時 係因本公司有價證券於集中交易市場達公布注意交易資訊標準，故公布相關財務業務等重大訊息，以利投資人區別瞭解</a></td></tr>
+    <tr><td>115/11/20</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_BC091FEF-833E-409E-944B-1EAB8DD3B887.djhtm" target="_blank">永豐金證券認購(售)權證終止上市彙總表</a></td></tr>
+    <tr><td>115/11/20</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_26AC4FAF-FB19-4BCA-9F89-14496E78DE58.djhtm" target="_blank">證交所、櫃買中心11/19公告注意有價證券名單</a></td></tr>
+    <tr><td>115/11/18</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_F9EB33AB-F1A3-4727-B356-8C405477B63C.djhtm" target="_blank">上市認購(售)權證11/19彙總表</a></td></tr>
+    <tr><td>115/11/17</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_9FD06D63-C25F-4C44-BADB-94EC62F46E6E.djhtm" target="_blank">上市認購(售)權證11/18彙總表</a></td></tr>
+    <tr><td>115/11/13</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_5F098E2B-056F-4C1B-95E8-71CFD30927BE.djhtm" target="_blank">美時 115年第3季綜合損益表，每股虧損0.41元</a></td></tr>
+    <tr><td>115/11/13</td>
+    <td><a href="http://fubon-ebrokerdj.fbs.com.tw/z/zc/zcv/zcvz/zcvz_CF15382B-3834-4C14-85A6-895E22AE08F6.djhtm" target="_blank">美時董事會決議增資Lotus Investment Holding SARL，計400萬美元</a></td></tr>
+    </table>
+    
+
+  <br>
+</div></div></div>
+<div class="rp-sec-pane" id="sec-goodinfo"><div class="rp-card">  
+  <div align="center"><table><tbody><tr>
+  <td><iframe src="https://www.cmoney.tw/notice/chart/stockchart.aspx?action=v&id=1795" width="600" height="300" frameborder="0" scrolling="no"></iframe></td>
+  <td><iframe src="https://www.cmoney.tw/notice/chart/stockchart.aspx?action=f&id=1795" width="600" height="300" frameborder="0" scrolling="no"></iframe></td>
+  <td><iframe src="https://www.cmoney.tw/notice/chart/stockchart.aspx?action=e&id=1795" width="600" height="300" frameborder="0" scrolling="no"></iframe></td>
+  </tr><tr>
+  <td><iframe src="https://www.cmoney.tw/notice/chart/stockchart.aspx?action=p&id=1795" width="600" height="300" frameborder="0" scrolling="no"></iframe></td>
+  <td><a href="https://goodinfo.tw/tw/StockCashFlow.asp?RPT_CAT=M_YEAR&STOCK_ID=1795" target="_blank" style="display:block;width:600px;height:300px;line-height:300px;text-align:center;font-size:18px;text-decoration:none;color:#333;background:#f5f5f5;border:1px solid #ddd;">💰 現金流量 (GoodInfo)</a></td>
+  <td><a href="https://goodinfo.tw/tw/DayTrading.asp?STOCK_ID=1795" target="_blank" style="display:block;width:600px;height:300px;line-height:300px;text-align:center;font-size:18px;text-decoration:none;color:#333;background:#f5f5f5;border:1px solid #ddd;">📈 現股當沖 (GoodInfo)</a></td>
+  </tr></tbody></table></div>
+</div></div>
+<div class="rp-sec-pane" id="sec-stockdog"><div class="rp-card" align="center"><iframe id="stockdog" src="1795.TW_SD.html" frameborder="0" width="100%" height="1000px" scrolling="no"></iframe></div></div>
+</body>
+</html>
